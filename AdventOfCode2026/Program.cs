@@ -6,6 +6,7 @@ const bool Real = true;
 Day[] days =
     [
     new Day1(Real),
+    new Day2(Real),
     ];
 
 foreach (var day in days)
