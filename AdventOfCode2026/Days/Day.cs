@@ -2,13 +2,12 @@
 
 internal abstract class Day
 {
-    protected Day(bool real)
+    protected Day()
     {
-        Real = real;
-        _lazyLines = new(() => ReadLines(real, DayDate));
+        _lazyLines = new(() => ReadLines());
     }
 
-    public bool Real { get; }
+    public required bool Real { get; init; }
 
     public bool Slow { get; init; } = false;
 
@@ -22,10 +21,10 @@ internal abstract class Day
 
     public abstract string ExecuteSecond();
 
-    protected static string[] ReadLines(bool real, int day, int? subDay = null)
+    protected string[] ReadLines(int? subDay = null)
     {
-        var inputDir = real ? "RealInput" : "TestInput";
-        var filePath = subDay.HasValue ? $"{inputDir}\\{day}.{subDay}.txt" : $"{inputDir}\\{day}.txt";
+        var inputDir = Real ? "RealInput" : "TestInput";
+        var filePath = subDay.HasValue ? $"{inputDir}\\{DayDate}.{subDay}.txt" : $"{inputDir}\\{DayDate}.txt";
         return File.ReadAllLines(filePath);
     }
 

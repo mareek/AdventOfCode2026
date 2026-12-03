@@ -1,6 +1,6 @@
 ﻿namespace AdventOfCode2026.Days;
 
-internal class Day2(bool real) : Day(real)
+internal class Day2 : Day
 {
     public override int DayDate => 2;
 
