@@ -1,13 +1,14 @@
 ﻿using System.Diagnostics;
 using AdventOfCode2026.Days;
 
-const bool Real = true;
+const bool Real = false;
 
 Day[] days =
     [
     new Day1 { Real = Real },
     new Day2 { Real = Real },
     new Day3 { Real = Real, Slow = true },
+    new Day4 { Real = Real, Slow = true },
     ];
 
 foreach (var day in days)
