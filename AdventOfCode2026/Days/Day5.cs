@@ -20,18 +20,21 @@ internal partial class Day5 : Day
 
     public override string ExecuteSecond()
     {
-        return "gave up";
         var instructions = Instruction.Parse(Lines[0]);
-        // au lieu d'énumérer bêtement toutes les combinaisons possibles, je devrais explorer les
-        // suites d'instructions sous forme d'arbre et ne continuer que sur les branches dont le
-        // résultat est à 4 chiffres où moins 
-        
-        return Enumerable.Range(1, 10)
-                         .SelectMany(l => ListHelper.EnumerateAllCombinations(instructions, l))
-                         .Select(Instruction.LimitedComputeAll)
-                         .Distinct()
-                         .Sum()
-                         .ToString();
+        HashSet<int> possibleNumbers = [];
+        Recurse(0, 10000);
+        return possibleNumbers.Sum().ToString();
+
+        void Recurse(int value, int maxDepth)
+        {
+            if (value > 9999 || maxDepth < 0 || possibleNumbers.Contains(value))
+                return;
+
+            possibleNumbers.Add(value);
+
+            foreach (var instruction in instructions)
+                Recurse(instruction.Compute(value), maxDepth - 1);
+        }
     }
 
     private partial class Instruction
@@ -68,21 +71,6 @@ internal partial class Day5 : Day
                     _replace = instruction[3];
                     break;
             }
-        }
-
-        public static int LimitedComputeAll(Instruction[] instructions)
-        {
-            int value = 0;
-            foreach (var instruction in instructions)
-            {
-                int result = instruction.Compute(value);
-                if (result >= 10000)
-                    return value;
-
-                value = result;
-            }
-
-            return value;
         }
 
         public static int ComputeAll(Instruction[] instructions)
