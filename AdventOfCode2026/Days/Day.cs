@@ -7,7 +7,7 @@ internal abstract class Day
         _lazyLines = new(() => ReadLines());
     }
 
-    public required bool Real { get; init; }
+    public bool Real { get; init; } = false;
 
     public bool Slow { get; init; } = false;
 

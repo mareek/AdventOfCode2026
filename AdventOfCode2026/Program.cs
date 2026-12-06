@@ -1,19 +1,18 @@
 ﻿using System.Diagnostics;
 using AdventOfCode2026.Days;
 
-const bool Real = false;
-
 Day[] days =
     [
-    new Day1 { Real = Real },
-    new Day2 { Real = Real },
-    new Day3 { Real = Real, Slow = true },
-    new Day4 { Real = Real, Slow = true },
+    new Day1(),
+    new Day2(),
+    new Day3(),
+    new Day4(),
+    new Day5 { Real = true },
     ];
 
 foreach (var day in days)
 {
-    if (Real && day.Slow)
+    if (day.Slow)
         Console.WriteLine($"Day {day.DayDate:00} : Too slow");
     else
     {
