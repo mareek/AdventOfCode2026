@@ -6,14 +6,15 @@ Day[] days =
     new Day1(),
     new Day2(),
     new Day3(),
-    new Day4(),
-    new Day5 { Real = true },
+    new Day4 { Real = false },
+    new Day5(),
+    new Day6 { Skip = true },
     ];
 
 foreach (var day in days)
 {
-    if (day.Slow)
-        Console.WriteLine($"Day {day.DayDate:00} : Too slow");
+    if (day.Skip)
+        Console.WriteLine($"Day {day.DayDate:00} Skipped");
     else
     {
         //Warmup

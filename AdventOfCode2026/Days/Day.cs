@@ -9,7 +9,7 @@ internal abstract class Day
 
     public bool Real { get; init; } = false;
 
-    public bool Slow { get; init; } = false;
+    public bool Skip { get; init; } = false;
 
 
     private readonly Lazy<string[]> _lazyLines;
