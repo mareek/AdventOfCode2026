@@ -6,7 +6,7 @@ Day[] days =
     new Day1(),
     new Day2(),
     new Day3(),
-    new Day4 { Real = false },
+    new Day4 { Skip = true },
     new Day5(),
     new Day6 { Skip = true },
     ];

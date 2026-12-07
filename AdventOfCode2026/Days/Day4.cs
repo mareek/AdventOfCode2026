@@ -47,7 +47,28 @@ internal class Day4 : Day
     public override string ExecuteSecond()
     {
         var barcode = string.Concat(Lines);
-        return "gave up again";
+        for (int length = 1; length < barcode.Length; length++)
+        {
+            bool isOk = true;
+            var chunks = barcode.Chunk(length).ToArray();
+            for (int i = 0; i < length; i++)
+            {
+                var diffCount = chunks.Select(c => c.ElementAtOrDefault(i))
+                                      .Where(c => c != '?' && c != default)
+                                      .Distinct()
+                                      .Count();
+                if (diffCount>1)
+                {
+                    isOk = false;
+                    break;
+                }
+            }
+
+            if (isOk)
+                return length.ToString();
+        }
+        
+        throw new Exception("unreachable code");
     }
 
     public string ExecuteSecondBis()
