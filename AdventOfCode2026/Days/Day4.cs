@@ -29,82 +29,73 @@ internal class Day4 : Day
 
         bool IsRepeatingSequence(char[] sequence)
         {
-            //int startingPoint = -1;
-            //for (int i = 0; i < sequence.Length; i++)
-            //{
-            //    if (line[0] == sequence[i])
-            //    {
-            //        startingPoint = i;
-            //        break;
-            //    }
-            //}
-
-            //if (startingPoint == -1)
-            //    return false;
-
-            for (int startingPoint = 0; startingPoint < sequence.Length; startingPoint++)
+            for (int i = 0; i < line.Length; i++)
             {
-                for (int i = 0; i < line.Length; i++)
-                {
-                    char lineChar = line[i];
-                    if (lineChar == '?')
-                        continue;
+                char lineChar = line[i];
+                if (lineChar == '?')
+                    continue;
 
-                    var sequenceIndex = (startingPoint + i) % sequence.Length;
-                    if (lineChar != sequence[sequenceIndex])
-                        return false;
-                }
-                var strSequence = new string(sequence);
-                return true;
+                var sequenceIndex = i % sequence.Length;
+                if (lineChar != sequence[sequenceIndex])
+                    return false;
             }
-
-            return false;
+            var strSequence = new string(sequence);
+            return true;
         }
     }
 
     public override string ExecuteSecond()
     {
-        return "gave up";
+        var barcode = string.Concat(Lines);
+        return "gave up again";
+    }
 
+    public string ExecuteSecondBis()
+    {
         var barcode = string.Concat(Lines);
 
-        for (int length = 1; length < barcode.Length; length++)
+        int depth = 3;
+        int? result;
+        do
         {
-            if (ListHelper.EnumerateAllCombinations(colors, length).Any(IsRepeatingSequence))
-                return length.ToString();
-        }
+            result = Recurse("", depth++);
+        } while (!result.HasValue);
 
-        return barcode.Length.ToString();
+        return $"{result}";
 
-        bool IsRepeatingSequence(char[] sequence)
+        int? Recurse(string sequence, int maxDepth)
         {
-            int startingPoint = -1;
-            for (int i = 0; i < sequence.Length; i++)
+            int count = sequence.Length == 0 ? 1 : CountRepeatingSequence(sequence);
+            if (count == int.MaxValue)
+                return sequence.Length;
+
+            if (count == 0 || maxDepth < 0)
+                return null;
+
+            foreach (var color in colors)
             {
-                if (barcode[0] == sequence[i])
-                {
-                    startingPoint = i;
-                    break;
-                }
+                var result = Recurse(new([.. sequence, color]), maxDepth - 1);
+                if (result.HasValue)
+                    return result;
             }
 
-            if (startingPoint == -1)
-                return false;
+            return null;
+        }
 
+        int CountRepeatingSequence(string sequence)
+        {
             for (int i = 0; i < barcode.Length; i++)
             {
                 char lineChar = barcode[i];
                 if (lineChar == '?')
                     continue;
 
-                var sequenceIndex = (startingPoint + i) % sequence.Length;
+                var sequenceIndex = i % sequence.Length;
                 if (lineChar != sequence[sequenceIndex])
-                    return false;
+                    return i / sequence.Length;
             }
-            var strSequence = new string(sequence);
-            return true;
 
-            return false;
+            return int.MaxValue;
         }
     }
 }

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AdventOfCode2026.Helpers;
+﻿namespace AdventOfCode2026.Helpers;
 
 internal static class ListHelper
 {
